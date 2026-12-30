@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: automatio
+  name: Automatio
+  repository: https://github.com/automatio-co/langbot-plugin-automatio
+  version: 1.0.0
+  description:
+    en_US: Search the web, read a page, take a screenshot, or hand a longer task to a separate Automatio agent.
+    zh_Hans: 搜索网页、读取页面、网页截图，或把较长的任务交给独立的 Automatio 智能体。
+  label:
+    en_US: Automatio
+    zh_Hans: Automatio
+  icon: assets/icon.png
+spec:
+  # The plugin asks LangBot for nothing: it only calls automatio.ai.
+  permissions: {}
+  config:
+    - name: api_key
+      type: string
+      label:
+        en_US: Automatio API key
+        zh_Hans: Automatio API 密钥
+      description:
+        en_US: Create one at https://automatio.ai/integrations?tab=api-keys. For tasks, switch on agent runs for the key.
+        zh_Hans: 在 https://automatio.ai/integrations?tab=api-keys 创建。如需运行任务，请为该密钥开启智能体运行权限。
+      required: true
+      default: ''
+    - name: country
+      type: string
+      label:
+        en_US: Country of the search
+        zh_Hans: 搜索国家
+      description:
+        en_US: Two-letter code for local results, for example de. Optional.
+        zh_Hans: 两位国家代码，用于本地结果，例如 cn。可选。
+      required: false
+      default: ''
+    - name: language
+      type: string
+      label:
+        en_US: Language of the search
+        zh_Hans: 搜索语言
+      description:
+        en_US: Two-letter code, for example en. Optional.
+        zh_Hans: 两位语言代码，例如 zh。可选。
+      required: false
+      default: ''
+    - name: max_page_chars
+      type: integer
+      label:
+        en_US: Characters of a page
+        zh_Hans: 页面字符数
+      description:
+        en_US: How much of a page goes to the model.
+        zh_Hans: 传给模型的页面文本长度。
+      required: false
+      default: 8000
+  components:
+    Tool:
+      fromDirs:
+        - path: components/tools/
+execution:
+  python:
+    path: main.py
+    attr: Automatio

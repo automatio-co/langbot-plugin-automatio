@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: automatio_run_task
+  label:
+    en_US: Run a task
+    zh_Hans: 运行任务
+  description:
+    en_US: Hands a longer job to a separate Automatio agent that searches and reads the web on its own and writes
+      the answer.
+    zh_Hans: 把较长的任务交给独立的 Automatio 智能体，它会自行搜索和阅读网页并写出答案。
+spec:
+  parameters:
+    type: object
+    properties:
+      goal:
+        type: string
+        description: What the agent finds out or writes, with everything it needs to know, because it does not see
+          this chat.
+    required:
+    - goal
+  llm_prompt: Hands a longer job to a separate Automatio agent that searches and reads the web on its own and writes
+    the answer. It can take minutes. When the answer says that the task is still running, get_task reads it later.
+execution:
+  python:
+    path: run_task.py
+    attr: RunTask

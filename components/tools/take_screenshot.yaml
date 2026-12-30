@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: automatio_take_screenshot
+  label:
+    en_US: Take a screenshot
+    zh_Hans: 网页截图
+  description:
+    en_US: Takes a picture of a web page and returns a link to it, which works for a limited time.
+    zh_Hans: 对网页截图并返回图片链接，链接在有限时间内有效。
+spec:
+  parameters:
+    type: object
+    properties:
+      url:
+        type: string
+        description: The full address of the page, starting with https://.
+      device:
+        type: string
+        description: The screen size of the picture.
+        enum:
+        - desktop
+        - tablet
+        - mobile
+    required:
+    - url
+  llm_prompt: Takes a picture of a web page and returns a link to it, which works for a limited time.
+execution:
+  python:
+    path: take_screenshot.py
+    attr: TakeScreenshot
